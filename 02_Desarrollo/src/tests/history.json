@@ -1,0 +1,6 @@
+{
+  "plan": "/adea-java-python-migration Inicia G0 para adeamx-consultas en modo solo lectura. Usa la v3.0 como ruta a Python Desktop. Revisa ticket [ID], commit [hash] y únicamente las rutas sanitizadas autorizadas [rutas]. Propón MIG-001 para caracterizar BuscarCreditos. Entrega dudas funcionales, casos sintéticos y evidencia pendiente. Sin subagentes ni cambios de código.",
+  "run": "/adea-java-python-migration Ejecuta solo el piloto MIG-001 autorizado en [referencia], desde [commit] y en [rutas]. Compara BuscarCreditos en Java y Python con casos sintéticos de resultado, sin coincidencias y error. Registra evidencia y estado real de cada prueba. Actualiza el checkpoint en el destino autorizado.",
+  "review": "/adea-java-python-migration Revisa la evidencia de MIG-001 en solo lectura. Indica qué comportamiento coincide, qué diferencias requieren decisión y qué pruebas quedan pendientes. Cita rutas y pruebas concretas.",
+  "resume": "/adea-java-python-migration Lee migration/state.json y el último checkpoint de MIG-001. Continúa solo la siguiente acción autorizada. Si está bloqueada, identifica la decisión pendiente, su responsable y el trabajo independiente que puede avanzar."
+}

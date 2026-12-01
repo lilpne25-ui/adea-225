@@ -1,0 +1,30 @@
+[
+  {
+    "channel": "chrome",
+    "reducedMotion": "no-preference",
+    "animatedLayers": 5,
+    "rafSamples": 35,
+    "medianMs": 6.099999999999909
+  },
+  {
+    "channel": "chrome",
+    "reducedMotion": "reduce",
+    "animatedLayers": 0,
+    "rafSamples": 35,
+    "medianMs": 6.099999999999909
+  },
+  {
+    "channel": "msedge",
+    "reducedMotion": "no-preference",
+    "animatedLayers": 5,
+    "rafSamples": 35,
+    "medianMs": 6.100000000000023
+  },
+  {
+    "channel": "msedge",
+    "reducedMotion": "reduce",
+    "animatedLayers": 0,
+    "rafSamples": 35,
+    "medianMs": 6
+  }
+]

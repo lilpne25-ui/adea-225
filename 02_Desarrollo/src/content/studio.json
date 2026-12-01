@@ -1,0 +1,1039 @@
+{
+  "scenarios": [
+    [
+      "Planificación",
+      "Delimitar MIG-001",
+      "Propón un lote de consulta y marca permisos y baseline pendientes.",
+      "Alcance, tres casos y condiciones de parada."
+    ],
+    [
+      "Análisis Java",
+      "Caracterizar BuscarCreditos",
+      "Ubica eventos y servicios en rutas Java sanitizadas autorizadas.",
+      "Contrato con rutas, símbolos y líneas."
+    ],
+    [
+      "Reglas de negocio",
+      "Extraer reglas de una consulta",
+      "Describe filtros, roles y tratamiento de errores con evidencia.",
+      "Tabla de reglas y preguntas para negocio."
+    ],
+    [
+      "Inventario",
+      "Conciliar ventanas",
+      "Cruza menú y formularios del alcance autorizado.",
+      "Inventario con faltantes; conserva la discrepancia 54/57."
+    ],
+    [
+      "Migración Python",
+      "Implementar un lote autorizado",
+      "Migra una consulta con arquitectura y escritura ya autorizadas.",
+      "Diff, resultado de pruebas y checkpoint."
+    ],
+    [
+      "Depuración",
+      "Aislar una diferencia de paridad",
+      "Compara un caso sintético y conserva evidencia de esperado y observado.",
+      "Causa posible y máximo dos intentos ECO."
+    ],
+    [
+      "Pruebas",
+      "Diseñar regresión de consulta",
+      "Prepara casos de éxito, vacío y error con datos sintéticos.",
+      "Casos reproducibles y resultado real por ejecución."
+    ],
+    [
+      "Seguridad",
+      "Revisar controles del lote",
+      "Revisa mínimo privilegio, binds y redacción en una copia autorizada.",
+      "Hallazgos defensivos con evidencias y pendientes."
+    ],
+    [
+      "Paridad",
+      "Verificar Java y Python",
+      "Ejecuta los mismos casos sintéticos si ambos entornos están autorizados.",
+      "Diferencias y estado NOT_RUN si falta ejecución."
+    ],
+    [
+      "Documentación",
+      "Cerrar MIG-001",
+      "Resume cambios, decisiones, pruebas y próxima acción.",
+      "Checkpoint sanitizado y referencias."
+    ],
+    [
+      "Investigación",
+      "Evaluar una opción de compatibilidad",
+      "Compara capacidades documentadas usando fuentes públicas oficiales.",
+      "Fuentes, criterios y decisión pendiente."
+    ],
+    [
+      "Continuidad",
+      "Retomar una acción autorizada",
+      "Lee estado y checkpoint ya autorizados y confirma el alcance.",
+      "Siguiente paso y bloqueo si falta referencia."
+    ],
+    [
+      "Consulta funcional",
+      "Preparar preguntas de negocio",
+      "Agrupa dudas de autenticación y comportamiento sin inferir reglas.",
+      "Preguntas, dueño y gate relacionado."
+    ],
+    [
+      "Bloqueos",
+      "Escalar QA no disponible",
+      "Registra el bloqueo y el trabajo de solo lectura independiente.",
+      "Responsable, evidencia pendiente y condición de reanudación."
+    ],
+    [
+      "Unificación",
+      "Definir límites entre módulos",
+      "Confirma identidad y alcance de otras aplicaciones antes de proponer cambios.",
+      "Mapa candidato de módulos y preguntas pendientes."
+    ]
+  ],
+  "fields": [
+    [
+      "Objetivo",
+      "El resultado que buscas.",
+      "Caracterizar BuscarCreditos."
+    ],
+    [
+      "Contexto",
+      "Datos imprescindibles para decidir.",
+      "MIG-001, Java 8 Swing, G2."
+    ],
+    [
+      "Tarea",
+      "La acción concreta y verificable.",
+      "Compara el resultado de una consulta."
+    ],
+    [
+      "Rutas autorizadas",
+      "La frontera de lectura o escritura.",
+      "Solo archivos sanitizados del lote."
+    ],
+    [
+      "Restricciones",
+      "Los límites que permanecen vigentes.",
+      "Solo lectura y datos sintéticos."
+    ],
+    [
+      "Herramientas",
+      "Qué se puede usar durante el lote.",
+      "Lectura y pruebas locales aprobadas."
+    ],
+    [
+      "Entregables",
+      "Los artefactos a devolver.",
+      "Contrato funcional y tres casos."
+    ],
+    [
+      "Criterios de aceptación",
+      "Cómo sabrás que la tarea terminó bien.",
+      "Resultados coincidentes para los tres casos."
+    ],
+    [
+      "Evidencia",
+      "Cómo se puede comprobar un resultado.",
+      "Ruta, símbolo, commit y estado de prueba."
+    ],
+    [
+      "Condiciones de parada",
+      "Cuándo detener el flujo y escalar.",
+      "Falta de permiso o contrato sin confirmar."
+    ]
+  ],
+  "lessons": [
+    [
+      "Fundamentos de Claude Code",
+      4,
+      "Claude Code trabaja desde un directorio y utiliza herramientas bajo permisos efectivos.",
+      "En un repo sintético, ubica README y pide un plan de lectura.",
+      "Describe objetivo, carpeta y salida esperada.",
+      "¿Dónde se valida el alcance?",
+      "En el ticket y el lote autorizados.",
+      "https://academy.claude.com/es/courses/claude-code-101"
+    ],
+    [
+      "Herramientas y permisos",
+      5,
+      "El modo Plan orienta la sesión. Las políticas y permisos efectivos gobiernan las acciones.",
+      "Revisa /permissions antes de abrir una copia de Java.",
+      "Separa qué se puede leer y dónde se puede escribir.",
+      "¿Una instrucción habilita permisos?",
+      "No. La política efectiva y la autorización humana los determinan.",
+      "https://code.claude.com/docs/en/permissions"
+    ],
+    [
+      "Prompt engineering",
+      6,
+      "Define una tarea, límites y un resultado comprobable. Agrega ejemplos cuando resuelven ambigüedad.",
+      "Pide tres casos de consulta y sus resultados esperados.",
+      "Reescribe «migra todo» como un encargo de una ventana.",
+      "¿Qué permite revisar la respuesta?",
+      "Un criterio observable y evidencia asociada.",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques"
+    ],
+    [
+      "Context engineering",
+      5,
+      "Selecciona solo la información necesaria para resolver la siguiente decisión. Si el contexto crece, conserva referencias y resúmenes.",
+      "Adjunta solo el contrato sanitizado de la consulta.",
+      "Selecciona dos referencias entre inventario, QA y el repo entero.",
+      "¿Dónde guardas una decisión durable?",
+      "En ADR y checkpoint autorizados.",
+      "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+    ],
+    [
+      "Skills y Markdown",
+      4,
+      "SKILL.md identifica un procedimiento reusable. Referencias y scripts se consultan según la tarea.",
+      "Invoca la skill explícitamente para MIG-001.",
+      "Encuentra qué referencia corresponde a G4.",
+      "¿Dónde se valida paridad?",
+      "En las pruebas del lote y QA, con references/pruebas.md como guía.",
+      "https://academy.claude.com/es/courses/introduction-to-agent-skills"
+    ],
+    [
+      "Subagentes y delegación",
+      5,
+      "Un subagente trabaja con contexto propio y devuelve un resultado concreto. AdeA empieza en ECO.",
+      "Si hay autorización, pide una revisión de paridad separada y de solo lectura.",
+      "Redacta una delegación con archivos, salida y límite.",
+      "¿Qué devuelve el agente?",
+      "Hallazgos y referencias. Las aprobaciones corresponden a responsables humanos.",
+      "https://academy.claude.com/courses/introduction-to-subagents"
+    ],
+    [
+      "Memoria y continuidad",
+      6,
+      "La memoria guía al asistente y /compact resume la sesión. El estado operativo vive en los archivos del proyecto.",
+      "Cierra con ticket, gate, pruebas y siguiente acción.",
+      "Retoma MIG-001 leyendo solo estado y checkpoint.",
+      "¿Qué registro determina el avance?",
+      "Estado, checkpoint, evidencia y decisión humana.",
+      "https://code.claude.com/docs/en/memory"
+    ],
+    [
+      "Hooks y automatización",
+      5,
+      "Un hook ejecuta una acción al ocurrir un evento. Su configuración debe revisarse como código.",
+      "Ensaya la cola con un evento sintético y sin hooks activos.",
+      "Describe cómo recuperar una salida interrumpida.",
+      "¿Es suficiente SessionEnd?",
+      "No. Una salida abrupta puede omitirlo.",
+      "https://code.claude.com/docs/en/hooks"
+    ],
+    [
+      "MCP y conexiones externas",
+      4,
+      "MCP conecta herramientas externas. Antes de usar un servidor verifica origen, permisos y datos destinados.",
+      "Mantén el inventario en un script local salvo necesidad aprobada.",
+      "Clasifica una búsqueda local y una consulta a un servicio.",
+      "¿Una skill concede acceso a un MCP?",
+      "Solo la configuración y la autorización efectiva permiten el acceso.",
+      "https://code.claude.com/docs/en/mcp"
+    ],
+    [
+      "Economía de tokens",
+      4,
+      "Lee referencias a demanda, usa lotes pequeños y registra consumo solo si existe una fuente.",
+      "En ECO entrega contrato y pruebas de un flujo.",
+      "Reduce una solicitud que adjunta toda la aplicación.",
+      "¿El costo estimado equivale a factura?",
+      "Son magnitudes distintas; usa la fuente de facturación correspondiente.",
+      "https://code.claude.com/docs/en/costs"
+    ],
+    [
+      "Migración Java a Python",
+      6,
+      "Caracteriza el comportamiento antes de implementar. Conserva contratos Oracle, reportes y concurrencia que hayan sido confirmados.",
+      "Compara BuscarCreditos con tres casos sintéticos.",
+      "Escribe una tabla esperado/observado para un resultado vacío.",
+      "¿Cuándo usar NOT_RUN?",
+      "Cuando la prueba no fue ejecutada.",
+      "https://academy.claude.com/es/courses/claude-code-in-action"
+    ],
+    [
+      "Evidencias, QA y seguridad",
+      6,
+      "AdeA separa pruebas locales, QA aislado y aceptación humana. Verifica formatos vigentes.",
+      "Referencia FG-04-006 y UAT en el lote autorizado.",
+      "Clasifica implementación, verificación y aceptación.",
+      "¿Compilar confirma aceptación?",
+      "La aceptación exige la decisión y evidencia humana correspondientes.",
+      "https://code.claude.com/docs/en/permissions"
+    ]
+  ],
+  "glossary": [
+    [
+      "Baseline",
+      "baseline",
+      "Commit o versión de referencia para comparar resultados.",
+      "Fijar el commit Java de MIG-001.",
+      "Paridad, checkpoint",
+      "references/flujo.md"
+    ],
+    [
+      "Gate",
+      "gate",
+      "Punto de revisión con evidencia y decisión humana.",
+      "G0 confirma alcance y permisos.",
+      "QA, UAT",
+      "references/flujo.md"
+    ],
+    [
+      "Checkpoint",
+      "checkpoint",
+      "Registro del lote y su siguiente acción.",
+      "Guardar resultado y evidencia antes de cerrar.",
+      "Baseline, contexto",
+      "templates/checkpoint.md"
+    ],
+    [
+      "Paridad",
+      "parity",
+      "Equivalencia observable entre comportamientos.",
+      "Comparar Java y Python con los mismos datos.",
+      "Fixture, QA",
+      "references/pruebas.md"
+    ],
+    [
+      "Fixture",
+      "fixture",
+      "Datos o condiciones preparados para una prueba.",
+      "Crédito ficticio de resultado vacío.",
+      "Paridad, QA",
+      "references/pruebas.md"
+    ],
+    [
+      "QA",
+      "quality assurance",
+      "Validación independiente de calidad.",
+      "Comprobar escenarios en entorno aislado con FG-04-006.",
+      "UAT, gate",
+      "references/controles.md"
+    ],
+    [
+      "UAT",
+      "user acceptance testing",
+      "Pruebas y aceptación de la persona usuaria autorizada.",
+      "Registrar decisión humana después de QA.",
+      "QA, gate",
+      "references/flujo.md"
+    ],
+    [
+      "HD",
+      "help desk",
+      "Identificador de solicitud de servicio o seguimiento según procedimiento.",
+      "Vincular publicación y estabilización.",
+      "FG-04-006, gate",
+      "references/controles.md"
+    ],
+    [
+      "OSI / SGI",
+      "—",
+      "Roles y alcance según procedimiento. Confirma la designación vigente.",
+      "Revisar privilegios o la adaptación de QA a Python.",
+      "Mínimo privilegio",
+      "references/controles.md"
+    ],
+    [
+      "FG-04-006",
+      "—",
+      "Formato corporativo de matriz de validación QA.",
+      "Identificar pruebas y desviaciones.",
+      "QA, HD",
+      "references/controles.md"
+    ],
+    [
+      "Mínimo privilegio",
+      "least privilege",
+      "Conceder solo acceso necesario y autorizado.",
+      "Analista con lectura en rutas sanitizadas.",
+      "OSI / SGI, permisos",
+      "references/controles.md"
+    ],
+    [
+      "Prompt",
+      "prompt",
+      "Instrucción y datos relevantes para una tarea.",
+      "Pedir caracterización con criterios observables.",
+      "Contexto, skill",
+      "https://code.claude.com/docs/en/interactive-mode"
+    ],
+    [
+      "Contexto",
+      "context",
+      "Información disponible para el modelo durante una interacción.",
+      "Cargar solo referencias de G2 para el piloto.",
+      "Prompt, checkpoint",
+      "https://code.claude.com/docs/en/memory"
+    ],
+    [
+      "Skill",
+      "skill",
+      "Procedimiento reusable que Claude puede cargar para una tarea.",
+      "Invocar adea-java-python-migration.",
+      "Subagente, prompt",
+      "https://code.claude.com/docs/en/skills"
+    ],
+    [
+      "Subagente",
+      "subagent",
+      "Asistente delegado con su propio contexto y herramientas asignadas.",
+      "Revisión independiente de paridad.",
+      "Skill, mínimo privilegio",
+      "https://code.claude.com/docs/en/sub-agents"
+    ],
+    [
+      "Hook",
+      "hook",
+      "Acción configurada ante un evento del cliente.",
+      "Evaluar un hook sin instalarlo.",
+      "OTLP, permisos",
+      "https://code.claude.com/docs/en/hooks"
+    ],
+    [
+      "MCP",
+      "Model Context Protocol",
+      "Protocolo para conectar herramientas y recursos.",
+      "Un servidor corporativo solo bajo autorización.",
+      "Permisos, skill",
+      "https://code.claude.com/docs/en/mcp"
+    ],
+    [
+      "OTLP",
+      "OpenTelemetry Protocol",
+      "Protocolo de exportación de telemetría hacia un receptor compatible.",
+      "Métricas agregadas a un colector autorizado.",
+      "Métrica, hook",
+      "https://code.claude.com/docs/en/monitoring-usage"
+    ],
+    [
+      "Métrica",
+      "metric",
+      "Medición numérica de eventos o recursos.",
+      "Tokens de entrada/salida disponibles por modelo.",
+      "OTLP, contexto",
+      "https://code.claude.com/docs/en/monitoring-usage"
+    ],
+    [
+      "ADR",
+      "architecture decision record",
+      "Registro de alternativas y decisión arquitectónica.",
+      "Documentar Python Desktop y evidencia formal.",
+      "Gate, baseline",
+      "templates/adr.md"
+    ],
+    [
+      "Oracle",
+      "Oracle Database",
+      "Motor de datos utilizado en el legado.",
+      "Validar tipos, binds y transacciones en QA autorizado.",
+      "Paridad, QA",
+      "references/migracion.md"
+    ],
+    [
+      "Jasper",
+      "JasperReports",
+      "Motor y artefactos de reportes que requieren compatibilidad.",
+      "Conservar el contrato de impresión y probar con fixtures.",
+      "QA, fixture",
+      "references/migracion.md"
+    ],
+    [
+      "STRIDE",
+      "STRIDE",
+      "Método para clasificar amenazas de diseño.",
+      "Revisar límites de identidad y datos en G0.",
+      "OSI / SGI, gate",
+      "references/flujo.md"
+    ],
+    [
+      "AMEF",
+      "FMEA",
+      "Análisis de modos y efectos de falla.",
+      "Registrar riesgo de una consulta que genere resultados incompletos.",
+      "Gate, QA",
+      "references/flujo.md"
+    ],
+    [
+      "FG-03-021",
+      "—",
+      "Matriz de privilegios según PG-04-001.",
+      "Verificar que el rol pueda hacer solo la operación asignada.",
+      "Evidencia, gate",
+      "references/controles.md"
+    ],
+    [
+      "FG-04-002",
+      "—",
+      "Formato de gestión de usuarios externos según PG-04-002.",
+      "Registrar una solicitud de acceso externo cuando aplique.",
+      "Evidencia, gate",
+      "references/controles.md"
+    ],
+    [
+      "FG-04-004",
+      "—",
+      "Formato de entrega de usuario externo según PG-04-002.",
+      "Referenciar la entrega sin copiar valores sensibles.",
+      "Evidencia, gate",
+      "references/controles.md"
+    ],
+    [
+      "FG-04-013",
+      "—",
+      "Registro de atención de requerimientos de Soporte Aplicativo.",
+      "Documentar la atención de un entregable de reportes.",
+      "Evidencia, gate",
+      "references/controles.md"
+    ],
+    [
+      "FG-04-014",
+      "—",
+      "Inventario de reportes.",
+      "Registrar el reporte que corresponda a un HD.",
+      "Evidencia, gate",
+      "references/controles.md"
+    ],
+    [
+      "SAST / DAST",
+      "—",
+      "Análisis de seguridad estático y dinámico. Confirmar el criterio aplicable a la aplicación de escritorio.",
+      "Conservar referencias de QA y seguridad sin material confidencial.",
+      "Evidencia, gate",
+      "references/controles.md"
+    ],
+    [
+      "ES-04-001",
+      "—",
+      "Estándar citado en el contexto. Su versión completa queda pendiente de verificar.",
+      "Obtener evidencia formal antes de confirmar el alcance Python.",
+      "Evidencia, gate",
+      "references/controles.md"
+    ],
+    [
+      "PII",
+      "—",
+      "Información que identifica o puede identificar a una persona.",
+      "Usar datos Dummy y excluir datos de acreditados.",
+      "Evidencia, gate",
+      "references/controles.md"
+    ],
+    [
+      "FG-04-017",
+      "—",
+      "Formato mencionado para liberaciones de base de datos; confirma versión y aplicabilidad.",
+      "Consultar el proceso de DML aprobado sin ejecutar cambios.",
+      "Evidencia, gate",
+      "references/controles.md"
+    ],
+    [
+      "OTel",
+      "—",
+      "Marco de instrumentación para métricas, logs y trazas.",
+      "Evaluar exclusivamente métricas agregadas antes de desplegar.",
+      "Evidencia, gate",
+      "https://code.claude.com/docs/en/monitoring-usage"
+    ],
+    [
+      "JSONL",
+      "—",
+      "Formato de un objeto JSON por línea.",
+      "Registrar cada evento de avance con identificador único.",
+      "Evidencia, gate",
+      "https://code.claude.com/docs/en/monitoring-usage"
+    ],
+    [
+      "Mantis",
+      "—",
+      "Sistema mencionado como destino de tickets en el contexto.",
+      "Usar solo un ID existente y autorizado.",
+      "Evidencia, gate",
+      "references/controles.md"
+    ],
+    [
+      "Token",
+      "token",
+      "Unidad en que el modelo divide el texto para procesarlo.",
+      "Un checkpoint breve ocupa menos contexto que una transcripción.",
+      "Contexto, Prompt",
+      "https://code.claude.com/docs/en/costs"
+    ]
+  ],
+  "commands": [
+    [
+      "claude",
+      "Consulta",
+      "Abre Claude Code en el directorio actual.",
+      "Inicio diario con repo autorizado.",
+      "Puede iniciar sesión y usar herramientas según permisos.",
+      "Abre un prompt. Si falla revisa versión, cuenta y carpeta."
+    ],
+    [
+      "claude --version",
+      "Consulta",
+      "Muestra la versión instalada.",
+      "Antes de comparar disponibilidad.",
+      "Sin cambio de archivos.",
+      "Esperado 2.1.292 en el equipo auditado."
+    ],
+    [
+      "claude --continue",
+      "Consulta",
+      "Retoma la conversación reciente de la carpeta actual.",
+      "Continuidad en el mismo directorio.",
+      "Carga contexto de sesión.",
+      "Confirma el lote en el checkpoint; si no coincide usa --resume."
+    ],
+    [
+      "claude --resume",
+      "Consulta",
+      "Abre el selector para retomar o recibe un ID.",
+      "Cuando eliges explícitamente una sesión.",
+      "Carga contexto de sesión.",
+      "Si falta la sesión usa estado y checkpoint."
+    ],
+    [
+      "/help",
+      "Consulta",
+      "Lista comandos ofrecidos por la sesión.",
+      "Comprueba disponibilidad por cliente o plan.",
+      "Sin cambios esperados.",
+      "Si un comando no aparece, revisa cliente, versión y permisos."
+    ],
+    [
+      "/permissions",
+      "Consulta / sensible",
+      "Consulta reglas y permite gestionarlas.",
+      "Auditar controles efectivos.",
+      "Un cambio en reglas requiere autorización.",
+      "Revisa reglas antes de editar opciones."
+    ],
+    [
+      "/agents",
+      "Consulta / sensible",
+      "Inspecciona agentes disponibles.",
+      "Antes de una delegación autorizada.",
+      "Sus acciones dependen de autorización.",
+      "El asistente de creación antiguo fue retirado en 2.1.198."
+    ],
+    [
+      "/memory",
+      "Consulta / sensible",
+      "Consulta instrucciones y memoria y puede abrir edición.",
+      "Revisar instrucciones cargadas.",
+      "La edición es sensible.",
+      "Mantén fuera datos operativos y secretos."
+    ],
+    [
+      "/context",
+      "Consulta",
+      "Muestra uso del contexto.",
+      "Antes de cargar documentos grandes.",
+      "Sin escritura operativa.",
+      "Si crece, usa un resumen acotado y checkpoint."
+    ],
+    [
+      "/compact",
+      "Acción de sesión",
+      "Resume la conversación para liberar contexto.",
+      "Después de registrar evidencia del lote.",
+      "Cambia la representación del contexto.",
+      "Verifica que subsistan los hechos relevantes."
+    ],
+    [
+      "/clear",
+      "Acción de sesión",
+      "Inicia un contexto nuevo.",
+      "Al cambiar de objetivo.",
+      "Restablece el contexto activo.",
+      "Guarda el checkpoint antes de limpiar."
+    ],
+    [
+      "/usage",
+      "Consulta condicionada",
+      "Muestra indicadores de uso disponibles.",
+      "Para entender límites de suscripción compatibles.",
+      "Depende de plan, cuenta y cliente.",
+      "Si falta, declara no disponible y usa la fuente autorizada."
+    ],
+    [
+      "/model",
+      "Acción de sesión",
+      "Consulta o cambia el modelo.",
+      "Cuando el presupuesto y la política lo permiten.",
+      "Puede cambiar consumo.",
+      "No actives modelos sin permiso."
+    ],
+    [
+      "/hooks",
+      "Consulta / sensible",
+      "Inspecciona hooks de Claude Code.",
+      "Revisar automatización previa.",
+      "Configurar hooks afecta futuras ejecuciones.",
+      "Confirma versión y política antes de cambiar."
+    ],
+    [
+      "/doctor",
+      "Consulta / sensible",
+      "Diagnostica instalación y puede proponer correcciones.",
+      "Ante problemas de instalación.",
+      "Cambios solo con aprobación.",
+      "Subcomandos recientes pueden exigir una versión superior."
+    ],
+    [
+      "/adea-java-python-migration",
+      "Skill AdeA",
+      "Carga el procedimiento AdeA.",
+      "En una sesión autorizada con la skill instalada.",
+      "La ejecución depende del encargo y permisos.",
+      "Si no aparece revisa .claude/skills y el nombre de carpeta."
+    ],
+    [
+      "python scripts/selftest.py",
+      "Consulta con fixtures",
+      "Prueba las utilidades con datos sintéticos.",
+      "Después de modificar utilidades.",
+      "Crea archivos temporales y usa Git.",
+      "unittest debe informar OK o un fallo reproducible."
+    ],
+    [
+      "python scripts/check_state.py templates/estado.json",
+      "Consulta",
+      "Comprueba coherencia del estado.",
+      "Antes de guardar un checkpoint.",
+      "Solo lee el JSON de entrada.",
+      "CONSISTENTE no valida evidencia ni aprobaciones."
+    ],
+    [
+      "python scripts/inventory.py --repo RUTA_AUTORIZADA --out inventario.json",
+      "Escritura local",
+      "Lista nombres rastreados por Git.",
+      "Para el inventario G1.",
+      "Crea un JSON nuevo en destino local autorizado.",
+      "Si falla, revisa raíz de Git, HEAD y ruta de salida."
+    ],
+    [
+      "python scripts/form_map.py --form Demo.form --out widgets.json --confirm-sanitized",
+      "Escritura local",
+      "Extrae clases, IDs y eventos de un .form revisado.",
+      "Para caracterizar un formulario.",
+      "Crea JSON nuevo; origen sintético o sanitizado.",
+      "DTD, tamaño, encoding o formato incorrecto se rechazan."
+    ]
+  ],
+  "tree": [
+    [
+      "Raíz",
+      [
+        [
+          "SKILL.md",
+          "Enruta gates y límites",
+          "Al comenzar una sesión",
+          "Inicia G0 en ECO",
+          "Referencias internas",
+          "El procedimiento no concede acceso",
+          "README.md"
+        ],
+        [
+          "AGENTS.md",
+          "Reglas del paquete",
+          "Al editar utilidades",
+          "Ejecuta selftest con fixtures",
+          "Python 3.10+ y Git en selftest",
+          "Solo cambios autorizados",
+          "CLAUDE.md"
+        ],
+        [
+          "README.md",
+          "Instalación y uso",
+          "Antes del primer lote",
+          "Copia la skill al repo aprobado",
+          "Claude Code autorizado",
+          "Verifica permisos y versión",
+          "SKILL.md"
+        ],
+        [
+          "VALIDACION.md",
+          "Alcance de pruebas",
+          "Antes de afirmar cobertura",
+          "Separa tests locales y evals Claude",
+          "Fixtures sanitizados",
+          "Sin aprobación operativa",
+          "evals/casos.md"
+        ],
+        [
+          "CONTEXTO_MIGRACION_ADEAMX_CONSULTAS.md",
+          "Contexto histórico Java 21",
+          "Para entender el legado",
+          "Recupera requisitos sin reutilizar la decisión tecnológica histórica",
+          "Actualizar con references/contexto.md",
+          "No asumir aprobación para Python",
+          "references/contexto.md"
+        ],
+        [
+          "CLAUDE.md",
+          "Importa reglas de proyecto",
+          "Si la precedencia requiere importación",
+          "Comprueba instrucciones desde /memory",
+          "AGENTS.md con ruta relativa",
+          "Preserva configuración gestionada",
+          "AGENTS.md"
+        ]
+      ]
+    ],
+    [
+      "references",
+      [
+        [
+          "references/arquitectura.md",
+          "Referencia de arquitectura",
+          "Lee solo si el router de SKILL.md la selecciona",
+          "Consulta arquitectura durante el gate aplicable",
+          "SKILL.md y contexto confirmado",
+          "Refleja reglas del paquete y supuestos por validar",
+          "SKILL.md"
+        ],
+        [
+          "references/contexto.md",
+          "Referencia de contexto",
+          "Lee solo si el router de SKILL.md la selecciona",
+          "Consulta contexto durante el gate aplicable",
+          "SKILL.md y contexto confirmado",
+          "Refleja reglas del paquete y supuestos por validar",
+          "SKILL.md"
+        ],
+        [
+          "references/controles.md",
+          "Referencia de controles",
+          "Lee solo si el router de SKILL.md la selecciona",
+          "Consulta controles durante el gate aplicable",
+          "SKILL.md y contexto confirmado",
+          "Refleja reglas del paquete y supuestos por validar",
+          "SKILL.md"
+        ],
+        [
+          "references/ejecucion.md",
+          "Referencia de ejecucion",
+          "Lee solo si el router de SKILL.md la selecciona",
+          "Consulta ejecucion durante el gate aplicable",
+          "SKILL.md y contexto confirmado",
+          "Refleja reglas del paquete y supuestos por validar",
+          "SKILL.md"
+        ],
+        [
+          "references/flujo.md",
+          "Referencia de flujo",
+          "Lee solo si el router de SKILL.md la selecciona",
+          "Consulta flujo durante el gate aplicable",
+          "SKILL.md y contexto confirmado",
+          "Refleja reglas del paquete y supuestos por validar",
+          "SKILL.md"
+        ],
+        [
+          "references/fuentes.md",
+          "Referencia de fuentes",
+          "Lee solo si el router de SKILL.md la selecciona",
+          "Consulta fuentes durante el gate aplicable",
+          "SKILL.md y contexto confirmado",
+          "Refleja reglas del paquete y supuestos por validar",
+          "SKILL.md"
+        ],
+        [
+          "references/migracion.md",
+          "Referencia de migracion",
+          "Lee solo si el router de SKILL.md la selecciona",
+          "Consulta migracion durante el gate aplicable",
+          "SKILL.md y contexto confirmado",
+          "Refleja reglas del paquete y supuestos por validar",
+          "SKILL.md"
+        ],
+        [
+          "references/primer-dia.md",
+          "Referencia de primer-dia",
+          "Lee solo si el router de SKILL.md la selecciona",
+          "Consulta primer-dia durante el gate aplicable",
+          "SKILL.md y contexto confirmado",
+          "Refleja reglas del paquete y supuestos por validar",
+          "SKILL.md"
+        ],
+        [
+          "references/pruebas.md",
+          "Referencia de pruebas",
+          "Lee solo si el router de SKILL.md la selecciona",
+          "Consulta pruebas durante el gate aplicable",
+          "SKILL.md y contexto confirmado",
+          "Refleja reglas del paquete y supuestos por validar",
+          "SKILL.md"
+        ]
+      ]
+    ],
+    [
+      "agents",
+      [
+        [
+          "agents/adea-legacy-analyst.md",
+          "Caracteriza Java en lectura",
+          "Contrato sin documentar",
+          "Entrega rutas, símbolos y tres casos",
+          "Read, Grep, Glob; haiku",
+          "Solo archivos sanitizados; sin edición",
+          "references/migracion.md"
+        ],
+        [
+          "agents/adea-parity-reviewer.md",
+          "Revisa paridad",
+          "Cuando existe evidencia independiente",
+          "Entrega hallazgos con ruta y criterio",
+          "Read, Grep, Glob; sonnet",
+          "Sin edición, sin firma QA",
+          "references/pruebas.md"
+        ],
+        [
+          "agents/adea-python-implementer.md",
+          "Implementa un lote",
+          "Con alcance, baseline y escritura aprobados",
+          "Devuelve diff y prueba local",
+          "Read, Grep, Glob, Edit, Write, Bash; sonnet",
+          "Sin red, producción ni cambios no asignados",
+          "templates/lote.md"
+        ]
+      ]
+    ],
+    [
+      "scripts",
+      [
+        [
+          "scripts/check_state.py",
+          "Utilidad local check_state",
+          "Cuando el flujo necesita comprobación determinista",
+          "Consulta Terminal y los argumentos del script",
+          "Python 3.10+; Git en inventario/selftest",
+          "Fixtures o entradas autorizadas y salida local",
+          "AGENTS.md y Terminal"
+        ],
+        [
+          "scripts/form_map.py",
+          "Utilidad local form_map",
+          "Cuando el flujo necesita comprobación determinista",
+          "Consulta Terminal y los argumentos del script",
+          "Python 3.10+; Git en inventario/selftest",
+          "Fixtures o entradas autorizadas y salida local",
+          "AGENTS.md y Terminal"
+        ],
+        [
+          "scripts/inventory.py",
+          "Utilidad local inventory",
+          "Cuando el flujo necesita comprobación determinista",
+          "Consulta Terminal y los argumentos del script",
+          "Python 3.10+; Git en inventario/selftest",
+          "Fixtures o entradas autorizadas y salida local",
+          "AGENTS.md y Terminal"
+        ],
+        [
+          "scripts/selftest.py",
+          "Utilidad local selftest",
+          "Cuando el flujo necesita comprobación determinista",
+          "Consulta Terminal y los argumentos del script",
+          "Python 3.10+; Git en inventario/selftest",
+          "Fixtures o entradas autorizadas y salida local",
+          "AGENTS.md y Terminal"
+        ]
+      ]
+    ],
+    [
+      "templates",
+      [
+        [
+          "templates/adr.md",
+          "Plantilla adr",
+          "Cuando el lote requiere evidencia estructurada",
+          "Completa ticket, baseline y referencias aplicables",
+          "Gate y autorización humana",
+          "Usa identificadores sanitizados",
+          "templates/lote.md y templates/checkpoint.md"
+        ],
+        [
+          "templates/checkpoint.md",
+          "Plantilla checkpoint",
+          "Cuando el lote requiere evidencia estructurada",
+          "Completa ticket, baseline y referencias aplicables",
+          "Gate y autorización humana",
+          "Usa identificadores sanitizados",
+          "templates/lote.md y templates/checkpoint.md"
+        ],
+        [
+          "templates/estado.json",
+          "Plantilla estado",
+          "Cuando el lote requiere evidencia estructurada",
+          "Completa ticket, baseline y referencias aplicables",
+          "Gate y autorización humana",
+          "Usa identificadores sanitizados",
+          "templates/lote.md y templates/checkpoint.md"
+        ],
+        [
+          "templates/evidencia-pruebas.csv",
+          "Plantilla evidencia-pruebas",
+          "Cuando el lote requiere evidencia estructurada",
+          "Completa ticket, baseline y referencias aplicables",
+          "Gate y autorización humana",
+          "Usa identificadores sanitizados",
+          "templates/lote.md y templates/checkpoint.md"
+        ],
+        [
+          "templates/lote.md",
+          "Plantilla lote",
+          "Cuando el lote requiere evidencia estructurada",
+          "Completa ticket, baseline y referencias aplicables",
+          "Gate y autorización humana",
+          "Usa identificadores sanitizados",
+          "templates/lote.md y templates/checkpoint.md"
+        ],
+        [
+          "templates/preguntas.md",
+          "Plantilla preguntas",
+          "Cuando el lote requiere evidencia estructurada",
+          "Completa ticket, baseline y referencias aplicables",
+          "Gate y autorización humana",
+          "Usa identificadores sanitizados",
+          "templates/lote.md y templates/checkpoint.md"
+        ],
+        [
+          "templates/riesgos.md",
+          "Plantilla riesgos",
+          "Cuando el lote requiere evidencia estructurada",
+          "Completa ticket, baseline y referencias aplicables",
+          "Gate y autorización humana",
+          "Usa identificadores sanitizados",
+          "templates/lote.md y templates/checkpoint.md"
+        ],
+        [
+          "templates/trazabilidad.csv",
+          "Plantilla trazabilidad",
+          "Cuando el lote requiere evidencia estructurada",
+          "Completa ticket, baseline y referencias aplicables",
+          "Gate y autorización humana",
+          "Usa identificadores sanitizados",
+          "templates/lote.md y templates/checkpoint.md"
+        ]
+      ]
+    ],
+    [
+      "evals",
+      [
+        [
+          "evals/casos.md",
+          "Escenarios de aceptación de Claude",
+          "En entorno Claude autorizado",
+          "Ejecuta un caso y registra si se observó el comportamiento",
+          "Claude autorizado y fixtures sintéticos",
+          "Un caso escrito no equivale a un caso ejecutado",
+          "VALIDACION.md"
+        ]
+      ]
+    ]
+  ]
+}

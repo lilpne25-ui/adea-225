@@ -1,0 +1,248 @@
+{
+  "roadmap": [
+    [
+      "Foundation",
+      "Herramientas de consulta, skill de migración, formación, metodología propuesta y catálogo conceptual."
+    ],
+    [
+      "Engineering Capabilities",
+      "Evaluar pilotos de revisión de código, documentación y QA en entornos autorizados."
+    ],
+    [
+      "Agent Engine",
+      "Explorar orquestación programática con permisos, evaluaciones y aprobación humana."
+    ],
+    [
+      "Knowledge Intelligence",
+      "Evaluar recuperación documental, integraciones autorizadas y escalabilidad."
+    ]
+  ],
+  "future": [
+    [
+      "Code Review Agent",
+      "Desarrollo",
+      "Cambios difíciles de revisar",
+      "Priorizar observaciones sobre un cambio delimitado",
+      "Diff sanitizado y criterios",
+      "Hallazgos trazables",
+      "La persona revisora decide",
+      "Baseline y alcance de lectura"
+    ],
+    [
+      "Documentation Agent",
+      "Conocimiento",
+      "Decisiones dispersas",
+      "Organizar decisiones confirmadas",
+      "Notas autorizadas y referencias",
+      "Borrador de documentación",
+      "Validación por quien mantiene la documentación",
+      "Fuentes vigentes y autorizadas"
+    ],
+    [
+      "QA Automation Agent",
+      "Calidad",
+      "Casos repetitivos sin cobertura",
+      "Proponer casos reproducibles",
+      "Contrato y fixtures sintéticos",
+      "Matriz de casos candidatos",
+      "QA valida cobertura y resultados",
+      "Ambiente de QA aislado"
+    ],
+    [
+      "SOC 2 Evidence Assistant",
+      "Calidad",
+      "Evidencias dispersas",
+      "Ordenar documentación para revisión",
+      "Referencias autorizadas y criterios acordados",
+      "Índice de evidencias y vacíos",
+      "Revisión por responsables y auditor competente",
+      "Acceso y alcance aprobados. No emite informes de auditoría ni determina cumplimiento."
+    ],
+    [
+      "Business Analyst Agent",
+      "Análisis",
+      "Reglas de negocio ambiguas",
+      "Identificar preguntas y supuestos",
+      "Flujo y requisitos confirmados",
+      "Preguntas y mapa funcional",
+      "El dueño del proceso confirma",
+      "Disponibilidad del responsable"
+    ],
+    [
+      "Software Architect Agent",
+      "Desarrollo",
+      "Alternativas técnicas sin comparar",
+      "Documentar opciones y dependencias",
+      "Restricciones y decisiones vigentes",
+      "Borrador de ADR",
+      "Arquitectura aprueba la decisión",
+      "Estándares y alcance autorizados"
+    ],
+    [
+      "Security Reviewer Agent",
+      "Calidad",
+      "Controles difíciles de rastrear",
+      "Revisar límites y permisos declarados",
+      "Diseño sanitizado y matriz de acceso",
+      "Observaciones para revisión",
+      "Seguridad decide la respuesta",
+      "Sin pruebas intrusivas ni acceso productivo"
+    ],
+    [
+      "Knowledge Agent",
+      "Conocimiento",
+      "Fuentes difíciles de localizar",
+      "Recuperar referencias autorizadas",
+      "Pregunta y catálogo autorizado",
+      "Respuesta con fuentes y límites",
+      "Responsable verifica vigencia",
+      "RAG y permisos pendientes"
+    ],
+    [
+      "Database Analyst Agent",
+      "Análisis",
+      "Contratos de datos incompletos",
+      "Caracterizar dependencias documentadas",
+      "Metadatos de esquema sanitizados",
+      "Mapa de dependencias",
+      "DBA confirma la interpretación",
+      "Sin conexión a SQL ni datos reales"
+    ]
+  ],
+  "cycle": [
+    [
+      "Comprender",
+      "Delimita el problema, confirma quién decide y reúne únicamente contexto autorizado."
+    ],
+    [
+      "Planificar",
+      "Elige una skill y acuerda alcance, herramientas, entregables y presupuesto."
+    ],
+    [
+      "Ejecutar",
+      "Trabaja en el repositorio permitido. La delegación exige autorización y una tarea independiente."
+    ],
+    [
+      "Verificar",
+      "Contrasta resultados esperados y observados con pruebas reproducibles."
+    ],
+    [
+      "Documentar",
+      "Vincula cambios, pruebas, preguntas y bloqueos con referencias de evidencia."
+    ],
+    [
+      "Aprobar",
+      "El responsable humano evalúa la evidencia. QA y UAT conservan sus controles."
+    ],
+    [
+      "Continuar",
+      "Guarda el checkpoint y la siguiente acción autorizada antes de iniciar otro lote."
+    ]
+  ],
+  "layers": [
+    [
+      "Ingeniero responsable",
+      "Delimita la tarea y confirma permisos. Selecciona una sola actividad autorizada."
+    ],
+    [
+      "Orquestación",
+      "La sesión principal distribuye trabajo solo cuando el modo y la autorización lo permiten."
+    ],
+    [
+      "Contexto autorizado",
+      "Cita un ticket, un lote y recursos sanitizados. Las rutas declaradas no conceden permisos."
+    ],
+    [
+      "Skills",
+      "Migration Factory aporta procedimiento, gates y plantillas al encargo."
+    ],
+    [
+      "Agentes",
+      "Tres definiciones de migración disponibles. Su reconocimiento en Claude sigue pendiente."
+    ],
+    [
+      "Herramientas",
+      "Las herramientas declaradas dependen del agente y de los permisos efectivos."
+    ],
+    [
+      "Evidencias",
+      "Registra entradas, pruebas y resultados observados con referencias trazables."
+    ],
+    [
+      "Aprobación humana",
+      "La revisión de Sistemas, QA u otro responsable depende del control aplicable."
+    ]
+  ],
+  "tech": [
+    [
+      "Claude Code",
+      "Cliente interactivo donde la ingeniera trabaja con herramientas y permisos efectivos."
+    ],
+    [
+      "Claude API",
+      "Acceso programático a un modelo. La aplicación define su lógica."
+    ],
+    [
+      "Claude Agent SDK",
+      "Biblioteca para integrar un bucle de agentes y herramientas en una aplicación."
+    ],
+    [
+      "Skill",
+      "Procedimiento reutilizable con instrucciones y referencias."
+    ],
+    [
+      "Subagente",
+      "Contexto delegado para una tarea acotada y con herramientas declaradas."
+    ],
+    [
+      "MCP",
+      "Protocolo para exponer herramientas y recursos mediante servidores autorizados."
+    ],
+    [
+      "Hooks",
+      "Acciones asociadas a eventos del cliente o SDK. Requieren revisión y autorización."
+    ],
+    [
+      "RAG",
+      "Recuperación de fragmentos pertinentes para fundamentar respuestas."
+    ],
+    [
+      "Modelo local",
+      "Modelo que se ejecuta en infraestructura propia. Alojar el SDK localmente no aloja el modelo Claude."
+    ]
+  ],
+  "tour": [
+    [
+      "explorar",
+      "Qué es AdeA OS"
+    ],
+    [
+      "studio",
+      "Qué funciona hoy"
+    ],
+    [
+      "prompts",
+      "Demostración de Prompt Studio"
+    ],
+    [
+      "flujo",
+      "Migration Factory en la práctica"
+    ],
+    [
+      "agentes",
+      "MSA y agentes especializados"
+    ],
+    [
+      "motor",
+      "Agent Engine · propuesta"
+    ],
+    [
+      "horizontes",
+      "Roadmap preliminar"
+    ],
+    [
+      "controles",
+      "Controles y próximos pasos"
+    ]
+  ]
+}

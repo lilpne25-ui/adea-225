@@ -1,0 +1,1 @@
+caso_id,lote_id,hd,ventana_id,regla_id,commit_java,commit_python,ambiente_autorizado,tipo_prueba,fixture_sintetico,resultado_esperado_redactado,resultado_observado_java,resultado_observado_python,efectos_verificados,estado,evidencia_local,revision_humana

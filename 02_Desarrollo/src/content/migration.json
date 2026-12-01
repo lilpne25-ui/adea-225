@@ -1,0 +1,88 @@
+{
+  "skill": "adea-java-python-migration",
+  "package": "adea-java-python-migration-v3.1.zip",
+  "date": "2026-11-29",
+  "size": 35927,
+  "hash": "640da64cf22755be73b8d93de417d62b54d1775c23b075662a26abb5b6a22e03",
+  "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "SKILL.md",
+    "VERSION",
+    "agents/adea-legacy-analyst.md",
+    "agents/adea-parity-reviewer.md",
+    "agents/adea-python-implementer.md",
+    "evals/casos.md",
+    "manifest.json",
+    "references/arquitectura.md",
+    "references/contexto.md",
+    "references/controles.md",
+    "references/ejecucion.md",
+    "references/flujo.md",
+    "references/fuentes.md",
+    "references/migracion.md",
+    "references/primer-dia.md",
+    "references/pruebas.md",
+    "scripts/check_state.py",
+    "scripts/form_map.py",
+    "scripts/inventory.py",
+    "scripts/selftest.py",
+    "templates/adr.md",
+    "templates/checkpoint.md",
+    "templates/estado.json",
+    "templates/evidencia-pruebas.csv",
+    "templates/lote.md",
+    "templates/preguntas.md",
+    "templates/riesgos.md",
+    "templates/trazabilidad.csv"
+  ],
+  "router": [
+    [
+      "G0 autorización, inventario, planificación",
+      [
+        "references/flujo.md",
+        "references/contexto.md"
+      ]
+    ],
+    [
+      "G1-G2 arquitectura y piloto",
+      [
+        "references/arquitectura.md",
+        "references/migracion.md"
+      ]
+    ],
+    [
+      "G3 lote Swing/SQL/REST/reportes",
+      [
+        "references/migracion.md"
+      ]
+    ],
+    [
+      "G4 QA/paridad/concurrencia",
+      [
+        "references/pruebas.md",
+        "references/controles.md"
+      ]
+    ],
+    [
+      "G5 liberación/rollback",
+      [
+        "references/controles.md",
+        "references/pruebas.md"
+      ]
+    ],
+    [
+      "Agentes, ahorro y reanudación",
+      [
+        "references/ejecucion.md"
+      ]
+    ],
+    [
+      "Instalar, usar y formar al equipo",
+      [
+        "README.md"
+      ]
+    ]
+  ]
+}

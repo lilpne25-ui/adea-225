@@ -1,0 +1,6 @@
+@keyframes assembly-in{from{transform:translateY(calc((var(--i) - 2) * -13px));opacity:.35}to{transform:none;opacity:1}}
+.engine-art .blade{animation:assembly-in .65s cubic-bezier(.2,.72,.23,1) both;animation-delay:calc(var(--i) * 32ms)}
+#palette[open]{transform-origin:75% 0;animation:search-enter .18s ease-out}
+@keyframes search-enter{from{transform:translateY(-5px) scale(.985)}to{transform:none}}
+#architecture-map .lit{transition:stroke .16s}.primary-nav a{transition:background-color .15s,color .15s}.home-index a{transition:background-color .15s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

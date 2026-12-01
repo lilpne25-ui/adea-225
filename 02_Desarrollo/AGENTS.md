@@ -1,0 +1,2 @@
+# AdeA OS Foundation
+Lee CONTINUIDAD.md antes de editar. Las fuentes están en src y la salida se genera con python scripts/build_adea_os.py. Conserva el funcionamiento offline, la integridad del paquete operativo, los controles humanos de migración y los cuatro prompts históricos. Trabaja en ECO. Ejecuta las regresiones aplicables con datos sintéticos. Distingue definido, validado y propuesto. No actives integraciones, telemetría, hooks ni agentes desde el HTML.
