@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "project": "adeamx-consultas",
+  "ticket": null,
+  "baseline": null,
+  "target_date": "2026-12-30",
+  "reported_windows": 57,
+  "initial_detected_windows": 54,
+  "current_gate": "G0",
+  "gates": {"G0":"NOT_RUN","G1":"NOT_RUN","G2":"NOT_RUN","G3":"NOT_RUN","G4":"NOT_RUN","G5":"NOT_RUN"},
+  "evidence": {},
+  "approvals": {},
+  "mode": "ECO",
+  "next_action": "Confirmar autorización, alcance, ticket y baseline sin leer secretos",
+  "last_checkpoint": null
+}

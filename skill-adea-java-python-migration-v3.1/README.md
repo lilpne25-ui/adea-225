@@ -1,0 +1,5 @@
+# Instalación de proyecto · AdeA Migration Factory 3.1
+
+Verifica el SHA-256 por una fuente de confianza. Revisa el manifiesto y todos los nombres antes de extraer. Rechaza rutas absolutas, enlaces, duplicados, componentes .. y destinos fuera del proyecto. Conserva la estructura completa en .claude/skills/adea-java-python-migration/. No uses extracción directa sobre un repo con conflictos. Los archivos AGENTS.md y CLAUDE.md son referencias dentro de la skill y no sustituyen configuraciones del proyecto.
+Solo con autorización adicional, copia las definiciones elegidas desde agents/ a .claude/agents/. Comprueba conflictos antes de escribir. Abre Claude Code en el proyecto, comprueba la skill en el menú / y los agentes con /agents. Usa /permissions. Si faltan, comprueba alcance y reinicia la sesión. No modifiques código de negocio, permisos ni configuraciones de cuenta.
+Para comprobar el paquete usa python scripts/selftest.py desde la carpeta de la skill (requiere Git). Revisa references/primer-dia.md para el primer encargo. Cargar una skill en Claude.ai configura esa superficie; la instalación local requiere los archivos de proyecto.
